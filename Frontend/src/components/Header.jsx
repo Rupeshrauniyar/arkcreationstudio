@@ -6,6 +6,7 @@ import { useMotion } from '../lib/motion'
 const links = [
   { to: '/work', label: 'Work' },
   { to: '/services', label: 'Services' },
+  { to: '/courses', label: 'Courses' },
   { to: '/about', label: 'Studio' },
   { to: '/contact', label: 'Contact' },
 ]
@@ -35,7 +36,7 @@ export default function Header({ menuOpen, onToggleMenu }) {
   const [hidden, setHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
-  const time = useClock('Asia/Kathmandu')
+  const time = useClock('UTC')
 
   useEffect(() => {
     let last = window.scrollY
@@ -99,7 +100,7 @@ export default function Header({ menuOpen, onToggleMenu }) {
         <div className="flex items-center justify-self-end gap-3 md:gap-4">
           <div className="hidden items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-paper/50 xl:flex">
             <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-ember" />
-            KTM {time}
+            UTC {time}
           </div>
           <MotionToggle className="hidden md:inline-flex" />
           <Link

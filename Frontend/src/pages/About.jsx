@@ -6,33 +6,21 @@ import { gsap, introDelay, useGsap } from '../lib/motion'
 import { values } from '../data/site'
 
 /* ------------------------------------------------------------------
-   Time zone helper — difference between viewer and Kathmandu
+   Time zone helper — difference between viewer and UTC
 ------------------------------------------------------------------- */
 
 function useTimeDifference() {
   return useMemo(() => {
     const now = new Date()
-    const toMinutes = (tz) => {
-      const parts = new Intl.DateTimeFormat('en-US', {
-        timeZone: tz,
-        hour12: false,
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-      }).formatToParts(now)
-      const get = (t) => Number(parts.find((p) => p.type === t)?.value)
-      return Date.UTC(get('year'), get('month') - 1, get('day'), get('hour') % 24, get('minute')) / 60000
-    }
     const local = Intl.DateTimeFormat().resolvedOptions().timeZone
-    const diff = toMinutes('Asia/Kathmandu') - toMinutes(local)
-    if (diff === 0) return { local, text: 'You’re on studio time — same clock as us.' }
-    const abs = Math.abs(diff)
+    const offsetMin = -now.getTimezoneOffset()
+    if (offsetMin === 0) return { local, text: 'Synced on UTC — our async studio works seamlessly in your window.' }
+    const abs = Math.abs(offsetMin)
     const h = Math.floor(abs / 60)
     const m = abs % 60
-    const span = `${h ? `${h}h` : ''}${m ? ` ${m}m` : ''}`.trim()
-    return { local, text: diff > 0 ? `We’re ${span} ahead of you — work moves while you sleep.` : `We’re ${span} behind you — your morning brief, our evening build.` }
+    const sign = offsetMin > 0 ? '+' : '-'
+    const span = `UTC${sign}${h}${m ? `:${String(m).padStart(2, '0')}` : ''}`
+    return { local, text: `You’re on ${span} — async sprints mean work keeps moving around your clock.` }
   }, [])
 }
 
@@ -90,7 +78,7 @@ function Values() {
 ------------------------------------------------------------------- */
 
 function Global() {
-  const ktm = useClock('Asia/Kathmandu', true)
+  const utc = useClock('UTC', true)
   const { local, text } = useTimeDifference()
   const yours = useClock(local, true)
 
@@ -100,32 +88,32 @@ function Global() {
         <div>
           <Eyebrow index="03">Global by default</Eyebrow>
           <Lines className="mt-6 font-display text-[clamp(2.75rem,6.5vw,7rem)] font-medium uppercase leading-[0.88] tracking-[-0.06em]">
-            <span>Local roots.</span>
+            <span>Borderless craft.</span>
             <span>
               <Serif className="normal-case text-ember">Global</Serif> output.
             </span>
           </Lines>
           <Words
             className="mt-10 max-w-xl text-[15px] leading-relaxed text-paper/60"
-            text="ARK is built in Nepal and works beyond borders. We collaborate asynchronously with brands, creators and teams that need fast, premium creative without the overhead of a traditional agency."
+            text="ARK operates beyond borders. We collaborate asynchronously with brands, creators and teams worldwide that need fast, premium creative without the overhead of a traditional agency."
           />
 
           <Reveal className="mt-12 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-paper/10 bg-paper/10">
             <div className="bg-ink-2 p-6">
               <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-paper/40">
-                <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-ember" /> Kathmandu
+                <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-ember" /> Global · UTC
               </p>
-              <p className="mt-3 font-display text-3xl tabular-nums tracking-[-0.02em] md:text-4xl">{ktm}</p>
+              <p className="mt-3 font-display text-3xl tabular-nums tracking-[-0.02em] md:text-4xl">{utc}</p>
             </div>
             <div className="bg-ink-2 p-6">
-              <p className="truncate text-[11px] uppercase tracking-[0.2em] text-paper/40">You · {local.split('/').pop().replace('_', ' ')}</p>
+              <p className="truncate text-[11px] uppercase tracking-[0.2em] text-paper/40">You · {local.split('/').pop().replace(/_/g, ' ')}</p>
               <p className="mt-3 font-display text-3xl tabular-nums tracking-[-0.02em] text-paper/70 md:text-4xl">{yours}</p>
             </div>
             <p className="col-span-2 bg-ink-2 px-6 pb-6 text-sm text-ember">{text}</p>
           </Reveal>
 
           <Reveal className="mt-8 flex flex-wrap gap-2">
-            {['Nepal', 'Remote', 'Worldwide', '24/7 creative'].map((x) => (
+            {['Borderless', 'Remote-first', 'Worldwide', '24/7 creative'].map((x) => (
               <span key={x} className="rounded-full border border-paper/15 px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-paper/60">
                 {x}
               </span>
@@ -137,7 +125,7 @@ function Global() {
           <div className="absolute inset-[10%] rounded-full bg-[radial-gradient(circle,rgb(255_91_31/0.25),transparent_65%)] blur-2xl" />
           <Globe className="relative mx-auto aspect-square w-full max-w-[640px]" />
           <p className="mt-4 text-center text-[11px] uppercase tracking-[0.2em] text-paper/35">
-            <span className="text-ember">●</span> Studio HQ — 28.2° N, 84.1° E
+            <span className="text-ember">●</span> Active Creative Network — Worldwide
           </p>
         </Reveal>
       </div>

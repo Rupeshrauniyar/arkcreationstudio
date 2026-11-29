@@ -6,6 +6,7 @@ import Page from '../components/Page'
 import Scene from '../components/Scene'
 import WorkMedia from '../components/WorkMedia'
 import VideoModal from '../components/VideoModal'
+import CoursesShowcase from '../components/CoursesShowcase'
 import { Container, Counter, Eyebrow, Lines, Marquee, PillLink, Reveal, Serif, Words } from '../components/ui'
 import { gsap, introDelay, useGsap, useMotion } from '../lib/motion'
 import { works } from '../data/works'
@@ -168,7 +169,7 @@ function Hero({ onPlay }) {
             Video · Motion · AI · Web
           </span>
           <span data-hero-fade className="text-right">
-            Nepal — Worldwide
+            Global — Worldwide
           </span>
         </div>
 
@@ -238,7 +239,7 @@ function Hero({ onPlay }) {
 ------------------------------------------------------------------- */
 
 const STATEMENT =
-  'ARK is an independent *creative* + tech studio from Nepal. We fuse editing, motion, AI and code into work that *earns* attention — and keeps it.'
+  'ARK is an independent *creative* + tech studio built for the modern feed. We fuse editing, motion, AI and code into work that *earns* attention — and keeps it.'
 
 function StudioIntro() {
   const scope = useGsap(() => {
@@ -515,7 +516,7 @@ function ProcessTeaser() {
       <Container>
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <Eyebrow index="005">The flow</Eyebrow>
+            <Eyebrow index="006">The flow</Eyebrow>
             <Lines className="mt-6 font-display text-[clamp(2.75rem,6.5vw,7rem)] font-medium uppercase leading-[0.88] tracking-[-0.06em]">
               <span>
                 Idea to <Serif className="normal-case text-ember">impact.</Serif>
@@ -571,6 +572,7 @@ export default function Home() {
       <div className="relative z-10 -mt-8 rounded-t-[2rem] bg-ink md:-mt-12 md:rounded-t-[3rem]">
         <SelectedWork />
         <Capabilities />
+        <CoursesShowcase />
         <Numbers />
         <ProcessTeaser />
       </div>

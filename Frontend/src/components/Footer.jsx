@@ -7,7 +7,7 @@ import { gsap, scrollToTarget, useGsap } from '../lib/motion'
 import { MotionToggle } from './Header'
 
 export default function Footer({ cta = true }) {
-  const time = useClock('Asia/Kathmandu', true)
+  const time = useClock('UTC', true)
 
   const scope = useGsap(() => {
     if (!cta) return
@@ -115,7 +115,7 @@ export default function Footer({ cta = true }) {
           <div>
             <p className="mb-5 text-[11px] uppercase tracking-[0.22em] text-paper/35">Studio time</p>
             <p className="font-display text-3xl tabular-nums tracking-[-0.02em]">{time}</p>
-            <p className="mt-1 text-sm text-paper/50">Kathmandu, Nepal — GMT+5:45</p>
+            <p className="mt-1 text-sm text-paper/50">Global Studio — UTC (Worldwide)</p>
           </div>
           <button
             type="button"

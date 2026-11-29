@@ -7,6 +7,7 @@ export const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/work', label: 'Work' },
   { to: '/services', label: 'Services' },
+  { to: '/courses', label: 'Courses' },
   { to: '/about', label: 'Studio' },
   { to: '/contact', label: 'Contact' },
 ]
@@ -130,7 +131,7 @@ export const faqs = [
   },
   {
     q: 'Where are you based?',
-    a: 'ARK is built in Nepal and works with brands, creators and teams worldwide, collaborating asynchronously across time zones.',
+    a: 'ARK is a borderless, remote-first studio working with brands, creators and teams worldwide, collaborating asynchronously across every time zone.',
   },
 ]
 

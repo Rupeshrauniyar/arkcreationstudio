@@ -209,7 +209,7 @@ function BriefForm() {
 
 function DirectContact() {
   const [copied, setCopied] = useState(false)
-  const time = useClock('Asia/Kathmandu', true)
+  const time = useClock('UTC', true)
 
   const copy = async () => {
     try {
@@ -262,17 +262,17 @@ function DirectContact() {
         <div className="grid grid-cols-2">
           <div className="border-r border-paper/10 p-6 md:p-8">
             <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-paper/40">
-              <MapPin size={13} /> Based in
+              <MapPin size={13} /> Operating
             </p>
-            <p className="mt-3 font-display text-lg tracking-[-0.02em]">Nepal</p>
+            <p className="mt-3 font-display text-lg tracking-[-0.02em]">Remote-first</p>
             <p className="text-sm text-paper/45">Working worldwide</p>
           </div>
           <div className="p-6 md:p-8">
             <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-paper/40">
-              <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-ember" /> Studio time
+              <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-ember" /> Global time
             </p>
             <p className="mt-3 font-display text-lg tabular-nums tracking-[-0.02em]">{time}</p>
-            <p className="text-sm text-paper/45">GMT+5:45</p>
+            <p className="text-sm text-paper/45">UTC · Async 24/7</p>
           </div>
         </div>
       </div>

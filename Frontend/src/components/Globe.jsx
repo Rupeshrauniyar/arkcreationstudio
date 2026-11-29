@@ -12,12 +12,19 @@ const latLon = (lat, lon, r = R) => {
   return [-r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta)]
 }
 
+const HUBS = [
+  [40.7, -74.0], // North America
+  [51.5, -0.1],  // Europe
+  [25.2, 55.3],  // Middle East
+  [1.35, 103.8], // Asia-Pacific
+  [35.7, 139.7], // East Asia
+]
+
 function GlobeMesh({ animate }) {
   const group = useRef(null)
-  const pulse = useRef(null)
+  const pulses = useRef([])
 
   const dots = useMemo(() => {
-    // Even-ish distribution (fibonacci sphere)
     const n = 2200
     const arr = new Float32Array(n * 3)
     const golden = Math.PI * (3 - Math.sqrt(5))
@@ -32,18 +39,19 @@ function GlobeMesh({ animate }) {
     return arr
   }, [])
 
-  const nepal = useMemo(() => latLon(28.2, 84.1, R * 1.01), [])
+  const hubPositions = useMemo(() => HUBS.map(([lat, lon]) => latLon(lat, lon, R * 1.015)), [])
 
   useFrame((state, delta) => {
     if (group.current && animate) group.current.rotation.y += delta * 0.12
-    if (pulse.current) {
-      const s = 1 + (animate ? Math.sin(state.clock.elapsedTime * 3) * 0.35 : 0)
-      pulse.current.scale.setScalar(s)
-    }
+    pulses.current.forEach((mesh, i) => {
+      if (!mesh) return
+      const s = 1 + (animate ? Math.sin(state.clock.elapsedTime * 2.6 + i * 1.2) * 0.35 : 0)
+      mesh.scale.setScalar(s)
+    })
   })
 
   return (
-    <group ref={group} rotation={[0.35, -1.2, 0]}>
+    <group ref={group} rotation={[0.3, -0.8, 0]}>
       <mesh>
         <sphereGeometry args={[R * 0.985, 48, 48]} />
         <meshBasicMaterial color="#0b0b0b" />
@@ -55,16 +63,22 @@ function GlobeMesh({ animate }) {
       <Points positions={dots} stride={3}>
         <PointMaterial transparent color="#ece8e1" size={0.03} sizeAttenuation depthWrite={false} opacity={0.5} />
       </Points>
-      <group position={nepal}>
-        <mesh>
-          <sphereGeometry args={[0.06, 16, 16]} />
-          <meshBasicMaterial color="#ff5b1f" />
-        </mesh>
-        <mesh ref={pulse}>
-          <sphereGeometry args={[0.13, 16, 16]} />
-          <meshBasicMaterial color="#ff5b1f" transparent opacity={0.3} />
-        </mesh>
-      </group>
+      {hubPositions.map((pos, i) => (
+        <group key={i} position={pos}>
+          <mesh>
+            <sphereGeometry args={[0.055, 16, 16]} />
+            <meshBasicMaterial color="#ff5b1f" />
+          </mesh>
+          <mesh
+            ref={(el) => {
+              pulses.current[i] = el
+            }}
+          >
+            <sphereGeometry args={[0.125, 16, 16]} />
+            <meshBasicMaterial color="#ff5b1f" transparent opacity={0.28} />
+          </mesh>
+        </group>
+      ))}
     </group>
   )
 }
@@ -84,4 +98,3 @@ export default function Globe({ className = '' }) {
     </CanvasBoundary>
   )
 }
-

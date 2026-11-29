@@ -60,7 +60,7 @@ export default function Preloader({ onDone }) {
             <img src="/logo.png" alt="" className="h-8 w-8 object-contain" />
             <span>ARK Creation Studio</span>
           </div>
-          <span data-pl-meta className="hidden sm:block">Nepal — Worldwide</span>
+          <span data-pl-meta className="hidden sm:block">Global — Worldwide</span>
           <span data-pl-meta>©{new Date().getFullYear()}</span>
         </div>
 
