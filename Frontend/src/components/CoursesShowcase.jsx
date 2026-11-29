@@ -140,16 +140,16 @@ export function CourseCard({ course, billing, onEnroll, onInspect, index = 0 }) 
           <div className="flex items-end justify-between gap-4">
             <div>
               <p className="text-[10px] uppercase tracking-[0.18em] text-paper/40">
-                {billing === 'split' ? '3 monthly payments' : `Lifetime access · Save $${savings}`}
+                {billing === 'split' ? '3 monthly payments' : `Lifetime access · Save ₹${savings}`}
               </p>
               <div className="mt-1 flex items-baseline gap-2.5">
                 <span className="font-display text-4xl font-medium tabular-nums tracking-[-0.04em]">
-                  ${displayPrice}
+                  ₹{displayPrice}
                 </span>
                 {billing === 'split' ? (
                   <span className="text-sm text-paper/50">/mo</span>
                 ) : (
-                  <span className="text-sm text-paper/35 line-through">${course.originalPrice}</span>
+                  <span className="text-sm text-paper/35 line-through">₹{course.originalPrice}</span>
                 )}
               </div>
             </div>
@@ -242,12 +242,12 @@ export function AllAccessBanner({ billing, onEnroll }) {
               </p>
               <div className="mt-2 flex items-baseline gap-3 lg:justify-end">
                 <span className="font-display text-[clamp(2.75rem,4.5vw,4.5rem)] font-medium leading-none tabular-nums tracking-[-0.05em]">
-                  ${price}
+                  ₹{price}
                 </span>
                 {billing === 'split' ? (
                   <span className="text-base text-paper/55">/mo × 3</span>
                 ) : (
-                  <span className="text-lg text-paper/35 line-through">${studioPass.originalPrice}</span>
+                  <span className="text-lg text-paper/35 line-through">₹{studioPass.originalPrice}</span>
                 )}
               </div>
             </div>

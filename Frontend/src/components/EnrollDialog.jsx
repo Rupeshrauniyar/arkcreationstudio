@@ -98,7 +98,7 @@ function EnrollDialogInner({ course, billing, onClose }) {
     e.preventDefault()
     const code = `ARK-${Math.random().toString(36).slice(2, 6).toUpperCase()}`
     setRefCode(code)
-    const planText = plan === 'split' ? `3 monthly payments of $${finalPrice}/mo` : `One-time payment of $${finalPrice}`
+    const planText = plan === 'split' ? `3 monthly payments of ₹${finalPrice}/mo` : `One-time payment of ₹${finalPrice}`
     const body = [
       `Hi ARK Academy,`,
       ``,
@@ -210,8 +210,8 @@ function EnrollDialogInner({ course, billing, onClose }) {
                       </span>
                     </div>
                     <p className="mt-2 font-display text-3xl font-medium tabular-nums tracking-[-0.03em]">
-                      ${promoApplied ? Math.round(course.price * (1 - ACADEMY_PROMO.discountPercent / 100)) : course.price}
-                      <span className="ml-2 text-sm font-normal text-paper/40 line-through">${course.originalPrice}</span>
+                      ₹{promoApplied ? Math.round(course.price * (1 - ACADEMY_PROMO.discountPercent / 100)) : course.price}
+                      <span className="ml-2 text-sm font-normal text-paper/40 line-through">₹{course.originalPrice}</span>
                     </p>
                     <p className="mt-1 text-xs text-paper/50">Instant lifetime access · No recurring bills</p>
                   </button>
@@ -229,7 +229,7 @@ function EnrollDialogInner({ course, billing, onClose }) {
                       <span className="text-[10px] uppercase tracking-[0.14em] text-paper/45">Flexible</span>
                     </div>
                     <p className="mt-2 font-display text-3xl font-medium tabular-nums tracking-[-0.03em]">
-                      ${promoApplied ? Math.round(course.splitPrice * (1 - ACADEMY_PROMO.discountPercent / 100)) : course.splitPrice}
+                      ₹{promoApplied ? Math.round(course.splitPrice * (1 - ACADEMY_PROMO.discountPercent / 100)) : course.splitPrice}
                       <span className="ml-1 text-sm font-normal text-paper/50">/mo × 3</span>
                     </p>
                     <p className="mt-1 text-xs text-paper/50">Full access unlocked on day one</p>
@@ -259,7 +259,7 @@ function EnrollDialogInner({ course, billing, onClose }) {
                 </div>
                 {promoApplied ? (
                   <p className="mt-2 text-xs text-ember">
-                    ✓ {ACADEMY_PROMO.code} applied — you save ${discount} ({ACADEMY_PROMO.label})
+                    ✓ {ACADEMY_PROMO.code} applied — you save ₹{discount} ({ACADEMY_PROMO.label})
                   </p>
                 ) : promoError ? (
                   <p className="mt-2 text-xs text-paper/55">{promoError}</p>
@@ -338,8 +338,8 @@ function EnrollDialogInner({ course, billing, onClose }) {
                 <div>
                   <p className="text-[11px] uppercase tracking-[0.18em] text-paper/45">Total due today</p>
                   <p className="font-display text-3xl font-medium tabular-nums tracking-[-0.03em]">
-                    ${finalPrice}
-                    {plan === 'split' ? <span className="ml-1 text-sm font-normal text-paper/50">/mo</span> : <span className="ml-2 text-xs font-normal uppercase tracking-[0.16em] text-ember">USD · Lifetime</span>}
+                    ₹{finalPrice}
+                    {plan === 'split' ? <span className="ml-1 text-sm font-normal text-paper/50">/mo</span> : <span className="ml-2 text-xs font-normal uppercase tracking-[0.16em] text-ember">INR · Lifetime</span>}
                   </p>
                 </div>
                 <button

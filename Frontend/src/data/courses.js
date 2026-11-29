@@ -99,7 +99,7 @@ export const courses = [
         duration: '3h 45m',
         lessons: [
           'Building an irresistible case-study portfolio from scratch',
-          'Packaging creative sprints & performance retainers ($3k–$10k+)',
+          'Packaging creative sprints & performance retainers (₹3L–₹10L+)',
           'Running async client reviews without endless revision loops',
           'Capstone: direct, cut and ship a full commercial campaign',
         ],
@@ -293,7 +293,7 @@ export const studioPass = {
   id: 'studio-all-access',
   n: 'ALL',
   icon: Layers,
-  badge: 'Best Value · Save $348',
+  badge: 'Best Value · Save ₹348',
   title: 'ARK All-Access Studio Pass',
   shortTitle: 'All-Access Pass',
   tagline: 'Every advanced course, every raw studio file, live monthly critiques and all future course drops — in one pass.',

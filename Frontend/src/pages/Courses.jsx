@@ -153,8 +153,8 @@ function CurriculumInspector({ activeId, onChangeTrack, onEnroll }) {
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.18em] text-paper/40">Lifetime seat</p>
                     <p className="font-display text-3xl font-medium tabular-nums tracking-[-0.03em]">
-                      ${course.price}{' '}
-                      <span className="text-sm font-normal text-paper/35 line-through">${course.originalPrice}</span>
+                      ₹{course.price}{' '}
+                      <span className="text-sm font-normal text-paper/35 line-through">₹{course.originalPrice}</span>
                     </p>
                   </div>
                   <button
@@ -358,7 +358,7 @@ export default function Courses() {
                   onClick={() => setEnrolling(studioPass)}
                   className="inline-flex items-center gap-2 rounded-full border border-paper/25 px-6 py-3.5 text-[13px] font-medium text-paper transition-colors hover:border-ember hover:text-ember"
                 >
-                  <Layers size={15} className="text-ember" /> All-Access Pass (${studioPass.price})
+                  <Layers size={15} className="text-ember" /> All-Access Pass (₹{studioPass.price})
                 </button>
               </div>
             </div>
@@ -395,8 +395,8 @@ export default function Courses() {
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.18em] text-paper/40">Early cohort seat</p>
                     <p className="mt-1 font-display text-4xl font-medium tabular-nums tracking-[-0.04em]">
-                      ${flagship.price}
-                      <span className="ml-2 text-sm font-normal text-paper/35 line-through">${flagship.originalPrice}</span>
+                      ₹{flagship.price}
+                      <span className="ml-2 text-sm font-normal text-paper/35 line-through">₹{flagship.originalPrice}</span>
                     </p>
                   </div>
                   <button
