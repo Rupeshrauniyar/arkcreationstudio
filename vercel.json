@@ -1,11 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "vite",
   "installCommand": "cd Frontend && npm install",
   "buildCommand": "cd Frontend && npm run build",
   "outputDirectory": "Frontend/dist",
-  "cleanUrls": true,
-  "trailingSlash": false,
   "redirects": [
     {
       "source": "/courses",
@@ -15,7 +12,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|.*\\.(?:js|mjs|css|map|png|jpg|jpeg|gif|webp|avif|svg|ico|pdf|json|webmanifest|txt|xml|woff|woff2|ttf|otf|mp4|webm|m3u8)$).*)",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ],
@@ -30,7 +27,7 @@
       ]
     },
     {
-      "source": "/(.*)\\.pdf",
+      "source": "/(.*).pdf",
       "headers": [
         {
           "key": "Content-Type",
