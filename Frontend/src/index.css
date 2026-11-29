@@ -354,21 +354,6 @@ html[data-motion='off'] .orb {
 }
 
 /* ------------------------------------------------------------------
-   Native modal <dialog> scroll containment & backdrop
-------------------------------------------------------------------- */
-
-dialog.ark-dialog:modal {
-  overscroll-behavior: contain;
-}
-
-dialog.ark-dialog::backdrop {
-  overflow: hidden;
-  overscroll-behavior: contain;
-  background: rgb(5 5 5 / 0.78);
-  backdrop-filter: blur(10px);
-}
-
-/* ------------------------------------------------------------------
    Native <details> accordion — custom chevron + smooth intrinsic height
 ------------------------------------------------------------------- */
 

@@ -7,7 +7,7 @@ export const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/work', label: 'Work' },
   { to: '/services', label: 'Services' },
-  { to: '/courses', label: 'Courses' },
+  { to: '/ebook', label: 'Ebook' },
   { to: '/about', label: 'Studio' },
   { to: '/contact', label: 'Contact' },
 ]

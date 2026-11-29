@@ -6,7 +6,7 @@ import { useMotion } from '../lib/motion'
 const links = [
   { to: '/work', label: 'Work' },
   { to: '/services', label: 'Services' },
-  { to: '/courses', label: 'Courses' },
+  { to: '/ebook', label: 'Ebook' },
   { to: '/about', label: 'Studio' },
   { to: '/contact', label: 'Contact' },
 ]

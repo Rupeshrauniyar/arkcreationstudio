@@ -6,7 +6,7 @@ import Page from '../components/Page'
 import Scene from '../components/Scene'
 import WorkMedia from '../components/WorkMedia'
 import VideoModal from '../components/VideoModal'
-import CoursesShowcase from '../components/CoursesShowcase'
+import EbookShowcase from '../components/EbookShowcase'
 import { Container, Counter, Eyebrow, Lines, Marquee, PillLink, Reveal, Serif, Words } from '../components/ui'
 import { gsap, introDelay, useGsap, useMotion } from '../lib/motion'
 import { works } from '../data/works'
@@ -572,7 +572,7 @@ export default function Home() {
       <div className="relative z-10 -mt-8 rounded-t-[2rem] bg-ink md:-mt-12 md:rounded-t-[3rem]">
         <SelectedWork />
         <Capabilities />
-        <CoursesShowcase />
+        <EbookShowcase />
         <Numbers />
         <ProcessTeaser />
       </div>

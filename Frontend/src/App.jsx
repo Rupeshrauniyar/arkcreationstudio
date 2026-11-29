@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence, MotionConfig } from 'framer-motion'
 import Lenis from 'lenis'
 import { gsap, ScrollTrigger, MotionProvider, useMotion } from './lib/motion'
@@ -11,7 +11,7 @@ import Home from './pages/Home'
 import Work from './pages/Work'
 import WorkDetail from './pages/WorkDetail'
 import Services from './pages/Services'
-import Courses from './pages/Courses'
+import Ebook from './pages/Ebook'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
@@ -70,7 +70,8 @@ function Shell() {
             <Route path="/work" element={<Work />} />
             <Route path="/work/:slug" element={<WorkDetail />} />
             <Route path="/services" element={<Services />} />
-            <Route path="/courses" element={<Courses />} />
+            <Route path="/ebook" element={<Ebook />} />
+            <Route path="/courses" element={<Navigate to="/ebook" replace />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
